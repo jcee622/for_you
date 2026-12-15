@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Things That Remind Me of You</title>
+  <meta name="description" content="A little collection of things that remind me of you.">
+
+  <!-- Home-screen / app look -->
+  <meta name="theme-color" content="#fbf1e9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="For You">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="hero-kicker">a little something for you</p>
+    <h1>Things That Remind Me of You</h1>
+    <p class="hero-sub">Scroll slowly. Each one made me smile.</p>
+    <span class="hero-heart" aria-hidden="true">&#9825;</span>
+  </header>
+
+  <main>
+    <div class="add-wrap">
+      <button type="button" class="button" id="add-card-button">Add a new card</button>
+    </div>
+
+    <p class="cards-status" id="cards-status" role="status" hidden></p>
+
+    <div class="add-wrap" id="show-all-wrap" hidden>
+      <button type="button" class="button button-soft" id="show-all-button">See all the cards</button>
+    </div>
+
+    <section class="cards" id="cards" aria-label="Things that remind me of you">
+      <!-- Cards are loaded from Firebase by script.js -->
+    </section>
+
+    <section class="card-list-section" id="card-list-section" aria-labelledby="card-list-title" hidden>
+      <h2 id="card-list-title">All the cards</h2>
+      <ol class="card-list" id="card-list"></ol>
+    </section>
+
+    <section class="songs fade-in" aria-labelledby="songs-title">
+      <h2 id="songs-title">Songs that make me think of you</h2>
+      <div class="player">
+        <iframe
+          src="https://open.spotify.com/embed/playlist/0Gsj72nAMalt0VwdlWO2We"
+          width="100%" height="352" frameborder="0"
+          allow="encrypted-media"
+          loading="lazy"
+          title="Spotify playlist: Songs that make me think of you"></iframe>
+      </div>
+      <a class="button"
+         href="https://open.spotify.com/playlist/0Gsj72nAMalt0VwdlWO2We"
+         target="_blank" rel="noopener noreferrer">Open in Spotify</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>made with love &#9825;</p>
+  </footer>
+
+  <!-- New card popup -->
+  <dialog class="dialog" id="card-dialog" aria-labelledby="card-title">
+    <form id="card-form" novalidate>
+      <h2 id="card-title">A new card</h2>
+      <label class="field">
+        <span>Title</span>
+        <input name="title" type="text" maxlength="80" placeholder="e.g. Sunflowers" required>
+      </label>
+      <label class="field">
+        <span>Note</span>
+        <textarea name="note" rows="3" maxlength="300" placeholder="Why it reminds you of her" required></textarea>
+      </label>
+      <fieldset class="decoration-field">
+        <legend>Decoration <em>(optional)</em></legend>
+        <div class="decoration-options">
+          <label class="decoration-option" title="Lily">
+            <input type="radio" name="decoration" value="🌸">
+            <span aria-hidden="true">🌸</span>
+            <span class="sr-only">Lily</span>
+          </label>
+          <label class="decoration-option" title="Daisy">
+            <input type="radio" name="decoration" value="🌼">
+            <span aria-hidden="true">🌼</span>
+            <span class="sr-only">Daisy</span>
+          </label>
+          <label class="decoration-option" title="Sunflower">
+            <input type="radio" name="decoration" value="🌻">
+            <span aria-hidden="true">🌻</span>
+            <span class="sr-only">Sunflower</span>
+          </label>
+          <label class="decoration-option" title="Rose">
+            <input type="radio" name="decoration" value="🌹">
+            <span aria-hidden="true">🌹</span>
+            <span class="sr-only">Rose</span>
+          </label>
+          <label class="decoration-option" title="Tulip">
+            <input type="radio" name="decoration" value="🌷">
+            <span aria-hidden="true">🌷</span>
+            <span class="sr-only">Tulip</span>
+          </label>
+          <label class="decoration-option" title="Heart">
+            <input type="radio" name="decoration" value="♡">
+            <span aria-hidden="true">♡</span>
+            <span class="sr-only">Heart</span>
+          </label>
+          <label class="decoration-option" title="Sparkle">
+            <input type="radio" name="decoration" value="✨">
+            <span aria-hidden="true">✨</span>
+            <span class="sr-only">Sparkle</span>
+          </label>
+          <label class="decoration-option" title="Butterfly">
+            <input type="radio" name="decoration" value="🦋">
+            <span aria-hidden="true">🦋</span>
+            <span class="sr-only">Butterfly</span>
+          </label>
+        </div>
+      </fieldset>
+      <fieldset class="decoration-field">
+        <legend>Card color <em>(optional)</em></legend>
+        <div class="decoration-options">
+          <label class="color-option" title="Blush">
+            <input type="radio" name="color" value="#f7d9d7">
+            <span class="color-swatch" style="--swatch: #f7d9d7" aria-hidden="true"></span>
+            <span class="sr-only">Blush</span>
+          </label>
+          <label class="color-option" title="Cream">
+            <input type="radio" name="color" value="#fff1d6">
+            <span class="color-swatch" style="--swatch: #fff1d6" aria-hidden="true"></span>
+            <span class="sr-only">Cream</span>
+          </label>
+          <label class="color-option" title="Lavender">
+            <input type="radio" name="color" value="#e7def8">
+            <span class="color-swatch" style="--swatch: #e7def8" aria-hidden="true"></span>
+            <span class="sr-only">Lavender</span>
+          </label>
+          <label class="color-option" title="Mint">
+            <input type="radio" name="color" value="#dcefe6">
+            <span class="color-swatch" style="--swatch: #dcefe6" aria-hidden="true"></span>
+            <span class="sr-only">Mint</span>
+          </label>
+          <label class="color-option" title="Peach">
+            <input type="radio" name="color" value="#f8d8bd">
+            <span class="color-swatch" style="--swatch: #f8d8bd" aria-hidden="true"></span>
+            <span class="sr-only">Peach</span>
+          </label>
+        </div>
+      </fieldset>
+      <label class="field">
+        <span>Spotify song link <em>(optional)</em></span>
+        <input name="spotify" type="url" inputmode="url" placeholder="https://open.spotify.com/track/…">
+      </label>
+      <p class="form-error" id="card-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="button button-soft" data-close>Cancel</button>
+        <button type="submit" class="button" id="save-card-button">Save card</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
