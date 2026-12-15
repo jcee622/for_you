@@ -1,8 +1,8 @@
 import { firebaseConfig } from "./firebase-config.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {
-  getFirestore, collection, query, orderBy, onSnapshot,
-  addDoc, serverTimestamp
+  getFirestore, collection, doc, query, orderBy, onSnapshot,
+  addDoc, deleteDoc, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const container = document.getElementById("cards");
@@ -118,7 +118,27 @@ function buildCard(id, data) {
     }
   });
 
-  card.append(decoration, title, note, share);
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.className = "card-delete";
+  remove.textContent = "Delete";
+  remove.addEventListener("click", async function () {
+    if (!window.confirm("Delete this card? This can't be undone.")) return;
+    remove.disabled = true;
+    try {
+      await deleteDoc(doc(db, "cards", id));
+    } catch (error) {
+      console.error(error);
+      remove.disabled = false;
+      window.alert("Couldn't delete the card right now. Please try again.");
+    }
+  });
+
+  const actions = document.createElement("div");
+  actions.className = "card-actions";
+  actions.append(share);
+
+  card.append(remove, decoration, title, note, actions);
 
   fillCard(card, data);
   return card;
@@ -143,8 +163,8 @@ function fillCard(card, data) {
     const oldPlayer = card.querySelector(".card-player");
     if (oldPlayer) oldPlayer.remove();
     if (trackId) {
-      // keep the player above the share button
-      card.insertBefore(makeSpotifyPlayer(trackId), card.querySelector(".card-share"));
+      // keep the player above the buttons
+      card.insertBefore(makeSpotifyPlayer(trackId), card.querySelector(".card-actions"));
     }
   }
 }
