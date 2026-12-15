@@ -84,6 +84,7 @@ h1 {
 }
 
 .card {
+  position: relative;
   background: var(--card);
   border-radius: var(--radius);
   padding: 22px 22px 20px;
@@ -476,4 +477,42 @@ button.button {
 .card-list a:hover,
 .card-list a:focus-visible {
   text-decoration: underline;
+}
+
+/* ---------- Card buttons row and delete ---------- */
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.card-actions .card-share {
+  margin-top: 0;
+}
+
+.card-delete {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 4px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #b4513b;
+  box-shadow: inset 0 0 0 1.5px rgba(180, 81, 59, 0.4);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.card-delete:hover,
+.card-delete:focus-visible {
+  background: rgba(180, 81, 59, 0.1);
+}
+
+.card-delete:disabled {
+  opacity: 0.55;
+  cursor: default;
 }
